@@ -1034,7 +1034,7 @@ The Powerball and Mega Millions logos are trademarked. That means we need permis
 
 But you can add them yourself, just for your own dashboard. Right now this is the only legal way to get the real logos on these cards:
 
-1. Find a **transparent PNG** of the Powerball logo and of the Mega Millions logo on the web, and download them.
+1. Find a **transparent PNG** of the Powerball logo and of the Mega Millions logo on the web, and download them. **Any size works**, because the cards resize the logos to fit. Just don't use a tiny one, or it will look blurry. About **600 × 200 pixels** is a good size.
 2. In your Home Assistant config folder, open the **www** folder. If there isn't one, make it. To get to your config folder, use the **File editor** add-on, the **Studio Code Server** add-on, or SSH. (Newer versions of Home Assistant call add-ons "apps".)
 3. Inside **www**, make a new folder called **lotto_icons**.
 4. Put the two logos in **lotto_icons** and name them exactly:
