@@ -1,0 +1,40 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lotto Tracker US",
+        "description": "Choose how often to check for new Powerball, Mega Millions and Millionaire for Life results.",
+        "data": {
+          "scan_interval": "Refresh interval"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Lotto Tracker US is already set up. Use its Configure link to change the refresh interval."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Lotto Tracker US",
+        "description": "Choose how often to check for new Powerball, Mega Millions and Millionaire for Life results.",
+        "data": {
+          "scan_interval": "Refresh interval"
+        }
+      }
+    }
+  },
+  "selector": {
+    "scan_interval": {
+      "options": {
+        "1": "Every hour",
+        "2": "Every 2 hours",
+        "3": "Every 3 hours",
+        "4": "Every 4 hours",
+        "6": "Every 6 hours (4 times a day)",
+        "12": "Every 12 hours",
+        "24": "Every 24 hours"
+      }
+    }
+  }
+}

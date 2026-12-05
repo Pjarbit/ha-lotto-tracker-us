@@ -1,0 +1,11 @@
+{
+  "domain": "lotto_tracker_us",
+  "name": "Lotto Tracker US",
+  "codeowners": ["@Pjarbit"],
+  "config_flow": true,
+  "documentation": "https://github.com/Pjarbit/ha-lotto-tracker-us",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Pjarbit/ha-lotto-tracker-us/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}
