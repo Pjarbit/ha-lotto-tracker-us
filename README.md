@@ -46,16 +46,16 @@ If the website can't be reached, the sensors keep their last values until the ne
 
 ## Dashboard cards
 
-All cards need [button-card](https://github.com/custom-cards/button-card), which you can download from HACS. To use one, add a **Manual** card to your dashboard and paste the YAML. Each card comes in two sizes: **Phone** (fits two side by side on a phone) and **Larger screen**.
+All cards need [button-card](https://github.com/custom-cards/button-card), which you can download from HACS. To use one, add a **Manual** card to your dashboard and paste the YAML. Each card comes in two sizes: **Phone (small screen)** (fits two side by side on a phone) and **Larger screen**.
 
-### Single cards
+### Combined single cards
 
-One card per game, all with the same layout.
+One single card for each game, with everything combined into that one card. They all have the same layout. The logo on these cards (the colored $ ball) can't be changed.
 
-![Powerball and Mega Millions single cards](media/single_cards.png) ![Millionaire for Life single card](media/single_card_millionaire_for_life.png)
+![Powerball and Mega Millions combined single cards](media/single_cards.png) ![Millionaire for Life combined single card](media/single_card_millionaire_for_life.png)
 
 <details>
-<summary>Powerball: Phone</summary>
+<summary>Combined single card, Powerball: Phone (small screen)</summary>
 
 ```yaml
 type: custom:button-card
@@ -116,7 +116,7 @@ extra_styles: |
 </details>
 
 <details>
-<summary>Mega Millions: Phone</summary>
+<summary>Combined single card, Mega Millions: Phone (small screen)</summary>
 
 ```yaml
 type: custom:button-card
@@ -177,7 +177,7 @@ extra_styles: |
 </details>
 
 <details>
-<summary>Millionaire for Life: Phone</summary>
+<summary>Combined single card, Millionaire for Life: Phone (small screen)</summary>
 
 ```yaml
 type: custom:button-card
@@ -228,7 +228,7 @@ styles:
 </details>
 
 <details>
-<summary>Powerball: Larger screen</summary>
+<summary>Combined single card, Powerball: Larger screen</summary>
 
 ```yaml
 type: custom:button-card
@@ -289,7 +289,7 @@ extra_styles: |
 </details>
 
 <details>
-<summary>Mega Millions: Larger screen</summary>
+<summary>Combined single card, Mega Millions: Larger screen</summary>
 
 ```yaml
 type: custom:button-card
@@ -350,7 +350,7 @@ extra_styles: |
 </details>
 
 <details>
-<summary>Millionaire for Life: Larger screen</summary>
+<summary>Combined single card, Millionaire for Life: Larger screen</summary>
 
 ```yaml
 type: custom:button-card
@@ -400,12 +400,12 @@ styles:
 
 </details>
 
-### Stacked cards
+### Multiple cards in a vertical stack
 
-Powerball and Mega Millions side by side in one card, in four rows: header, jackpot, numbers and dates, and the jackpot progress bar.
+Powerball and Mega Millions side by side in four rows: header, jackpot, numbers and dates, and the jackpot progress bar.
 
 <details>
-<summary>Stacked: Phone</summary>
+<summary>Multiple cards in a vertical stack: Phone (small screen)</summary>
 
 ```yaml
 type: vertical-stack
@@ -717,7 +717,7 @@ cards:
 </details>
 
 <details>
-<summary>Stacked: Larger screen</summary>
+<summary>Multiple cards in a vertical stack: Larger screen</summary>
 
 ```yaml
 type: vertical-stack
@@ -1028,18 +1028,27 @@ cards:
 
 </details>
 
-### Stacked cards with your own logos (optional)
+### Multiple cards in a vertical stack with the real logos (optional)
 
-No logos come with this integration. If you wish, you can download transparent Powerball and Mega Millions logos from the web and place them in your cards:
+The Powerball and Mega Millions logos are trademarked. That means we need permission to use them. We have asked for permission, and we are waiting to hear back. Until then, we can't give you the logos.
 
-1. In your Home Assistant config folder, open the `www` folder (create it if it doesn't exist) and make a folder inside it called `lotto_icons`.
-2. Save the logos there as `powerball.png` and `megamillions.png`.
-3. Restart Home Assistant if you just created the `www` folder.
+But you can add them yourself, just for your own dashboard. Right now this is the only legal way to get the real logos on these cards:
 
-Home Assistant serves `/config/www/lotto_icons/` as `/local/lotto_icons/`, which is where these cards look for the images. Logos are trademarks of their owners, so use them only for your own dashboard.
+1. Find a **transparent PNG** of the Powerball logo and of the Mega Millions logo on the web, and download them.
+2. In your Home Assistant config folder, open the **www** folder. If there isn't one, make it. To get to your config folder, use the **File editor** add-on, the **Studio Code Server** add-on, or SSH. (Newer versions of Home Assistant call add-ons "apps".)
+3. Inside **www**, make a new folder called **lotto_icons**.
+4. Put the two logos in **lotto_icons** and name them exactly:
+   - `powerball.png`
+   - `megamillions.png`
+5. If you just made the **www** folder, restart Home Assistant.
+6. Copy one of the two **Multiple cards in a vertical stack with logos** cards below and paste it into a Manual card. Your logos show in the **top row** of the card. You don't need to change anything in the code: these cards already look for `powerball.png` and `megamillions.png` in your `lotto_icons` folder.
+
+The cards find the pictures at `/local/lotto_icons/`. That's just Home Assistant's web address for the `www/lotto_icons` folder.
+
+**Your own logos go in the top row of the multiple cards in a vertical stack listed below, NOT the combined single cards.**
 
 <details>
-<summary>Stacked with logos: Phone</summary>
+<summary>Multiple cards in a vertical stack with logos: Phone (small screen)</summary>
 
 ```yaml
 type: vertical-stack
@@ -1349,7 +1358,7 @@ cards:
 </details>
 
 <details>
-<summary>Stacked with logos: Larger screen</summary>
+<summary>Multiple cards in a vertical stack with logos: Larger screen</summary>
 
 ```yaml
 type: vertical-stack
