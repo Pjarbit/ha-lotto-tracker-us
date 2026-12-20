@@ -78,8 +78,8 @@ custom_fields:
       const parts = st('sensor.powerball_prev_numbers').split('+');
       const whites = parts[0].split(',').map(n => n.trim()).filter(n => n);
       const special = (parts[1] || '').trim();
-      const ball = (n, bg, bd, col, sz, fs) => `<span style="width:${sz}px;height:${sz}px;justify-self:center;align-self:center;border-radius:50%;background:${bg};border:1px solid ${bd};color:${col};font-size:${fs}px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
-      const balls = whites.map(n => ball(n, '#1d2124', '#3a4147', 'rgba(255,255,255,0.8)', 24, 11)).join('') + (special ? ball(special, '#c9302c', '#c9302c', '#ffffff', 21, 10) : '');
+      const ball = (n, light, mid, dark, col, sz, fs) => `<span style="width:${sz}px;height:${sz}px;justify-self:center;align-self:center;border-radius:50%;background:radial-gradient(circle at 32% 28%, ${light} 0%, ${mid} 45%, ${dark} 100%);box-shadow:0 2px 4px rgba(0,0,0,0.55), inset -2px -3px 5px rgba(0,0,0,0.30);color:${col};font-weight:700;font-size:${fs}px;text-shadow:${col === '#ffffff' ? '0 1px 1px rgba(0,0,0,0.5)' : 'none'};display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
+      const balls = whites.map(n => ball(n, '#ffffff', '#e6e9ec', '#9aa3ab', '#1d2124', 24, 11)).join('') + (special ? ball(special, '#ff8a80', '#c9302c', '#6e1210', '#ffffff', 24, 11) : '');
       const row = (a, b) => `<div style="display:flex;justify-content:space-between"><span>${a}</span><span>${b}</span></div>`;
       const won = st('sensor.powerball_prev_won');
       const nums = `<div style="display:grid;grid-template-columns:repeat(3,24px);justify-content:center;gap:2px">${balls}</div><div style="color:#B8C7D3;font-size:12px;margin-top:8px;line-height:1.5">${row('Drawn', st('sensor.powerball_prev_draw'))}${row('Next draw', st('sensor.powerball_next_draw'))}${row('Last win', ['', 'unknown', 'unavailable'].includes(won) ? 'UNK' : won)}</div>`;
@@ -139,8 +139,8 @@ custom_fields:
       const parts = st('sensor.mega_millions_prev_numbers').split('+');
       const whites = parts[0].split(',').map(n => n.trim()).filter(n => n);
       const special = (parts[1] || '').trim();
-      const ball = (n, bg, bd, col, sz, fs) => `<span style="width:${sz}px;height:${sz}px;justify-self:center;align-self:center;border-radius:50%;background:${bg};border:1px solid ${bd};color:${col};font-size:${fs}px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
-      const balls = whites.map(n => ball(n, '#1d2124', '#3a4147', 'rgba(255,255,255,0.8)', 24, 11)).join('') + (special ? ball(special, '#d9a21b', '#d9a21b', '#2b1d00', 21, 10) : '');
+      const ball = (n, light, mid, dark, col, sz, fs) => `<span style="width:${sz}px;height:${sz}px;justify-self:center;align-self:center;border-radius:50%;background:radial-gradient(circle at 32% 28%, ${light} 0%, ${mid} 45%, ${dark} 100%);box-shadow:0 2px 4px rgba(0,0,0,0.55), inset -2px -3px 5px rgba(0,0,0,0.30);color:${col};font-weight:700;font-size:${fs}px;text-shadow:${col === '#ffffff' ? '0 1px 1px rgba(0,0,0,0.5)' : 'none'};display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
+      const balls = whites.map(n => ball(n, '#ffffff', '#e6e9ec', '#9aa3ab', '#1d2124', 24, 11)).join('') + (special ? ball(special, '#ffe08a', '#d9a21b', '#7a5600', '#2b1d00', 24, 11) : '');
       const row = (a, b) => `<div style="display:flex;justify-content:space-between"><span>${a}</span><span>${b}</span></div>`;
       const won = st('sensor.mega_millions_prev_won');
       const nums = `<div style="display:grid;grid-template-columns:repeat(3,24px);justify-content:center;gap:2px">${balls}</div><div style="color:#B8C7D3;font-size:12px;margin-top:8px;line-height:1.5">${row('Drawn', st('sensor.mega_millions_prev_draw'))}${row('Next draw', st('sensor.mega_millions_next_draw'))}${row('Last win', ['', 'unknown', 'unavailable'].includes(won) ? 'UNK' : won)}</div>`;
@@ -200,8 +200,8 @@ custom_fields:
       const parts = st('sensor.millionaire_for_life_prev_numbers').split('+');
       const whites = parts[0].split(',').map(n => n.trim()).filter(n => n);
       const special = (parts[1] || '').trim();
-      const ball = (n, bg, bd, col, sz, fs) => `<span style="width:${sz}px;height:${sz}px;justify-self:center;align-self:center;border-radius:50%;background:${bg};border:1px solid ${bd};color:${col};font-size:${fs}px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
-      const balls = whites.map(n => ball(n, '#1d2124', '#3a4147', 'rgba(255,255,255,0.8)', 24, 11)).join('') + (special ? ball(special, '#2e9d5b', '#2e9d5b', '#ffffff', 21, 10) : '');
+      const ball = (n, light, mid, dark, col, sz, fs) => `<span style="width:${sz}px;height:${sz}px;justify-self:center;align-self:center;border-radius:50%;background:radial-gradient(circle at 32% 28%, ${light} 0%, ${mid} 45%, ${dark} 100%);box-shadow:0 2px 4px rgba(0,0,0,0.55), inset -2px -3px 5px rgba(0,0,0,0.30);color:${col};font-weight:700;font-size:${fs}px;text-shadow:${col === '#ffffff' ? '0 1px 1px rgba(0,0,0,0.5)' : 'none'};display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
+      const balls = whites.map(n => ball(n, '#ffffff', '#e6e9ec', '#9aa3ab', '#1d2124', 24, 11)).join('') + (special ? ball(special, '#8fe3b0', '#2e9d5b', '#0f4a28', '#ffffff', 24, 11) : '');
       const row = (a, b) => `<div style="display:flex;justify-content:space-between"><span>${a}</span><span>${b}</span></div>`;
       const nums = `<div style="display:grid;grid-template-columns:repeat(3,24px);justify-content:center;gap:2px">${balls}</div><div style="color:#B8C7D3;font-size:12px;margin-top:8px;line-height:1.5">${row('Drawn', st('sensor.millionaire_for_life_prev_draw'))}${row('Next draw', st('sensor.millionaire_for_life_next_draw'))}</div>`;
       return `<div style="width:100%">${head}${sep}${money}${sep}${nums}</div>`;
@@ -251,8 +251,8 @@ custom_fields:
       const parts = st('sensor.powerball_prev_numbers').split('+');
       const whites = parts[0].split(',').map(n => n.trim()).filter(n => n);
       const special = (parts[1] || '').trim();
-      const ball = (n, bg, bd, col, sz, fs) => `<span style="width:${sz}px;height:${sz}px;justify-self:center;align-self:center;border-radius:50%;background:${bg};border:1px solid ${bd};color:${col};font-size:${fs}px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
-      const balls = whites.map(n => ball(n, '#1d2124', '#3a4147', 'rgba(255,255,255,0.8)', 36, 16)).join('') + (special ? ball(special, '#c9302c', '#c9302c', '#ffffff', 32, 14) : '');
+      const ball = (n, light, mid, dark, col, sz, fs) => `<span style="width:${sz}px;height:${sz}px;justify-self:center;align-self:center;border-radius:50%;background:radial-gradient(circle at 32% 28%, ${light} 0%, ${mid} 45%, ${dark} 100%);box-shadow:0 2px 4px rgba(0,0,0,0.55), inset -2px -3px 5px rgba(0,0,0,0.30);color:${col};font-weight:700;font-size:${fs}px;text-shadow:${col === '#ffffff' ? '0 1px 1px rgba(0,0,0,0.5)' : 'none'};display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
+      const balls = whites.map(n => ball(n, '#ffffff', '#e6e9ec', '#9aa3ab', '#1d2124', 36, 16)).join('') + (special ? ball(special, '#ff8a80', '#c9302c', '#6e1210', '#ffffff', 36, 16) : '');
       const row = (a, b) => `<div style="display:flex;justify-content:space-between"><span>${a}</span><span>${b}</span></div>`;
       const won = st('sensor.powerball_prev_won');
       const nums = `<div style="display:grid;grid-template-columns:repeat(3,36px);justify-content:center;gap:4px">${balls}</div><div style="color:#B8C7D3;font-size:16px;margin-top:12px;line-height:1.5">${row('Drawn', st('sensor.powerball_prev_draw'))}${row('Next draw', st('sensor.powerball_next_draw'))}${row('Last win', ['', 'unknown', 'unavailable'].includes(won) ? 'UNK' : won)}</div>`;
@@ -312,8 +312,8 @@ custom_fields:
       const parts = st('sensor.mega_millions_prev_numbers').split('+');
       const whites = parts[0].split(',').map(n => n.trim()).filter(n => n);
       const special = (parts[1] || '').trim();
-      const ball = (n, bg, bd, col, sz, fs) => `<span style="width:${sz}px;height:${sz}px;justify-self:center;align-self:center;border-radius:50%;background:${bg};border:1px solid ${bd};color:${col};font-size:${fs}px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
-      const balls = whites.map(n => ball(n, '#1d2124', '#3a4147', 'rgba(255,255,255,0.8)', 36, 16)).join('') + (special ? ball(special, '#d9a21b', '#d9a21b', '#2b1d00', 32, 14) : '');
+      const ball = (n, light, mid, dark, col, sz, fs) => `<span style="width:${sz}px;height:${sz}px;justify-self:center;align-self:center;border-radius:50%;background:radial-gradient(circle at 32% 28%, ${light} 0%, ${mid} 45%, ${dark} 100%);box-shadow:0 2px 4px rgba(0,0,0,0.55), inset -2px -3px 5px rgba(0,0,0,0.30);color:${col};font-weight:700;font-size:${fs}px;text-shadow:${col === '#ffffff' ? '0 1px 1px rgba(0,0,0,0.5)' : 'none'};display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
+      const balls = whites.map(n => ball(n, '#ffffff', '#e6e9ec', '#9aa3ab', '#1d2124', 36, 16)).join('') + (special ? ball(special, '#ffe08a', '#d9a21b', '#7a5600', '#2b1d00', 36, 16) : '');
       const row = (a, b) => `<div style="display:flex;justify-content:space-between"><span>${a}</span><span>${b}</span></div>`;
       const won = st('sensor.mega_millions_prev_won');
       const nums = `<div style="display:grid;grid-template-columns:repeat(3,36px);justify-content:center;gap:4px">${balls}</div><div style="color:#B8C7D3;font-size:16px;margin-top:12px;line-height:1.5">${row('Drawn', st('sensor.mega_millions_prev_draw'))}${row('Next draw', st('sensor.mega_millions_next_draw'))}${row('Last win', ['', 'unknown', 'unavailable'].includes(won) ? 'UNK' : won)}</div>`;
@@ -373,8 +373,8 @@ custom_fields:
       const parts = st('sensor.millionaire_for_life_prev_numbers').split('+');
       const whites = parts[0].split(',').map(n => n.trim()).filter(n => n);
       const special = (parts[1] || '').trim();
-      const ball = (n, bg, bd, col, sz, fs) => `<span style="width:${sz}px;height:${sz}px;justify-self:center;align-self:center;border-radius:50%;background:${bg};border:1px solid ${bd};color:${col};font-size:${fs}px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
-      const balls = whites.map(n => ball(n, '#1d2124', '#3a4147', 'rgba(255,255,255,0.8)', 36, 16)).join('') + (special ? ball(special, '#2e9d5b', '#2e9d5b', '#ffffff', 32, 14) : '');
+      const ball = (n, light, mid, dark, col, sz, fs) => `<span style="width:${sz}px;height:${sz}px;justify-self:center;align-self:center;border-radius:50%;background:radial-gradient(circle at 32% 28%, ${light} 0%, ${mid} 45%, ${dark} 100%);box-shadow:0 2px 4px rgba(0,0,0,0.55), inset -2px -3px 5px rgba(0,0,0,0.30);color:${col};font-weight:700;font-size:${fs}px;text-shadow:${col === '#ffffff' ? '0 1px 1px rgba(0,0,0,0.5)' : 'none'};display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
+      const balls = whites.map(n => ball(n, '#ffffff', '#e6e9ec', '#9aa3ab', '#1d2124', 36, 16)).join('') + (special ? ball(special, '#8fe3b0', '#2e9d5b', '#0f4a28', '#ffffff', 36, 16) : '');
       const row = (a, b) => `<div style="display:flex;justify-content:space-between"><span>${a}</span><span>${b}</span></div>`;
       const nums = `<div style="display:grid;grid-template-columns:repeat(3,36px);justify-content:center;gap:4px">${balls}</div><div style="color:#B8C7D3;font-size:16px;margin-top:12px;line-height:1.5">${row('Drawn', st('sensor.millionaire_for_life_prev_draw'))}${row('Next draw', st('sensor.millionaire_for_life_next_draw'))}</div>`;
       return `<div style="width:100%">${head}${sep}${money}${sep}${nums}</div>`;
@@ -567,8 +567,8 @@ cards:
           const parts = st('sensor.powerball_prev_numbers').split('+');
           const whites = parts[0].split(',').map(n => n.trim()).filter(n => n);
           const special = (parts[1] || '').trim();
-          const ball = (n, bg, bd, col, sz, fs) => `<span style="width:${sz||24}px;height:${sz||24}px;justify-self:center;align-self:center;border-radius:50%;background:${bg};border:1px solid ${bd};color:${col};font-size:${fs||11}px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
-          const balls = whites.map(n => ball(n, '#1d2124', '#3a4147', 'rgba(255,255,255,0.8)')).join('') + (special ? ball(special, '#c9302c', '#c9302c', '#ffffff', 21, 10) : '');
+          const ball = (n, light, mid, dark, col, sz, fs) => `<span style="width:${sz}px;height:${sz}px;justify-self:center;align-self:center;border-radius:50%;background:radial-gradient(circle at 32% 28%, ${light} 0%, ${mid} 45%, ${dark} 100%);box-shadow:0 2px 4px rgba(0,0,0,0.55), inset -2px -3px 5px rgba(0,0,0,0.30);color:${col};font-weight:700;font-size:${fs}px;text-shadow:${col === '#ffffff' ? '0 1px 1px rgba(0,0,0,0.5)' : 'none'};display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
+          const balls = whites.map(n => ball(n, '#ffffff', '#e6e9ec', '#9aa3ab', '#1d2124', 24, 11)).join('') + (special ? ball(special, '#ff8a80', '#c9302c', '#6e1210', '#ffffff', 24, 11) : '');
           return `<div style="width:100%"><div style="display:grid;grid-template-columns:repeat(3,24px);justify-content:center;gap:2px">${balls}</div><div style="color:#B8C7D3;font-size:12px;margin-top:8px;line-height:1.5"><div style="display:flex;justify-content:space-between"><span>Drawn</span><span>${st('sensor.powerball_prev_draw')}</span></div><div style="display:flex;justify-content:space-between"><span>Next draw</span><span>${st('sensor.powerball_next_draw')}</span></div><div style="display:flex;justify-content:space-between"><span>Last win</span><span>${['', 'unknown', 'unavailable'].includes(st('sensor.powerball_prev_won')) ? 'UNK' : st('sensor.powerball_prev_won')}</span></div></div></div>`;
         ]]]
     styles:
@@ -605,8 +605,8 @@ cards:
           const parts = st('sensor.mega_millions_prev_numbers').split('+');
           const whites = parts[0].split(',').map(n => n.trim()).filter(n => n);
           const special = (parts[1] || '').trim();
-          const ball = (n, bg, bd, col, sz, fs) => `<span style="width:${sz||24}px;height:${sz||24}px;justify-self:center;align-self:center;border-radius:50%;background:${bg};border:1px solid ${bd};color:${col};font-size:${fs||11}px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
-          const balls = whites.map(n => ball(n, '#1d2124', '#3a4147', 'rgba(255,255,255,0.8)')).join('') + (special ? ball(special, '#d9a21b', '#d9a21b', '#2b1d00', 21, 10) : '');
+          const ball = (n, light, mid, dark, col, sz, fs) => `<span style="width:${sz}px;height:${sz}px;justify-self:center;align-self:center;border-radius:50%;background:radial-gradient(circle at 32% 28%, ${light} 0%, ${mid} 45%, ${dark} 100%);box-shadow:0 2px 4px rgba(0,0,0,0.55), inset -2px -3px 5px rgba(0,0,0,0.30);color:${col};font-weight:700;font-size:${fs}px;text-shadow:${col === '#ffffff' ? '0 1px 1px rgba(0,0,0,0.5)' : 'none'};display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
+          const balls = whites.map(n => ball(n, '#ffffff', '#e6e9ec', '#9aa3ab', '#1d2124', 24, 11)).join('') + (special ? ball(special, '#ffe08a', '#d9a21b', '#7a5600', '#2b1d00', 24, 11) : '');
           return `<div style="width:100%"><div style="display:grid;grid-template-columns:repeat(3,24px);justify-content:center;gap:2px">${balls}</div><div style="color:#B8C7D3;font-size:12px;margin-top:8px;line-height:1.5"><div style="display:flex;justify-content:space-between"><span>Drawn</span><span>${st('sensor.mega_millions_prev_draw')}</span></div><div style="display:flex;justify-content:space-between"><span>Next draw</span><span>${st('sensor.mega_millions_next_draw')}</span></div><div style="display:flex;justify-content:space-between"><span>Last win</span><span>${['', 'unknown', 'unavailable'].includes(st('sensor.mega_millions_prev_won')) ? 'UNK' : st('sensor.mega_millions_prev_won')}</span></div></div></div>`;
         ]]]
     styles:
@@ -879,8 +879,8 @@ cards:
           const parts = st('sensor.powerball_prev_numbers').split('+');
           const whites = parts[0].split(',').map(n => n.trim()).filter(n => n);
           const special = (parts[1] || '').trim();
-          const ball = (n, bg, bd, col, sz, fs) => `<span style="width:${sz||36}px;height:${sz||36}px;justify-self:center;align-self:center;border-radius:50%;background:${bg};border:1px solid ${bd};color:${col};font-size:${fs||16}px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
-          const balls = whites.map(n => ball(n, '#1d2124', '#3a4147', 'rgba(255,255,255,0.8)')).join('') + (special ? ball(special, '#c9302c', '#c9302c', '#ffffff', 32, 14) : '');
+          const ball = (n, light, mid, dark, col, sz, fs) => `<span style="width:${sz}px;height:${sz}px;justify-self:center;align-self:center;border-radius:50%;background:radial-gradient(circle at 32% 28%, ${light} 0%, ${mid} 45%, ${dark} 100%);box-shadow:0 2px 4px rgba(0,0,0,0.55), inset -2px -3px 5px rgba(0,0,0,0.30);color:${col};font-weight:700;font-size:${fs}px;text-shadow:${col === '#ffffff' ? '0 1px 1px rgba(0,0,0,0.5)' : 'none'};display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
+          const balls = whites.map(n => ball(n, '#ffffff', '#e6e9ec', '#9aa3ab', '#1d2124', 36, 16)).join('') + (special ? ball(special, '#ff8a80', '#c9302c', '#6e1210', '#ffffff', 36, 16) : '');
           return `<div style="width:100%"><div style="display:grid;grid-template-columns:repeat(3,36px);justify-content:center;gap:4px">${balls}</div><div style="color:#B8C7D3;font-size:16px;margin-top:10px;line-height:1.5"><div style="display:flex;justify-content:space-between"><span>Drawn</span><span>${st('sensor.powerball_prev_draw')}</span></div><div style="display:flex;justify-content:space-between"><span>Next draw</span><span>${st('sensor.powerball_next_draw')}</span></div><div style="display:flex;justify-content:space-between"><span>Last win</span><span>${['', 'unknown', 'unavailable'].includes(st('sensor.powerball_prev_won')) ? 'UNK' : st('sensor.powerball_prev_won')}</span></div></div></div>`;
         ]]]
     styles:
@@ -917,8 +917,8 @@ cards:
           const parts = st('sensor.mega_millions_prev_numbers').split('+');
           const whites = parts[0].split(',').map(n => n.trim()).filter(n => n);
           const special = (parts[1] || '').trim();
-          const ball = (n, bg, bd, col, sz, fs) => `<span style="width:${sz||36}px;height:${sz||36}px;justify-self:center;align-self:center;border-radius:50%;background:${bg};border:1px solid ${bd};color:${col};font-size:${fs||16}px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
-          const balls = whites.map(n => ball(n, '#1d2124', '#3a4147', 'rgba(255,255,255,0.8)')).join('') + (special ? ball(special, '#d9a21b', '#d9a21b', '#2b1d00', 32, 14) : '');
+          const ball = (n, light, mid, dark, col, sz, fs) => `<span style="width:${sz}px;height:${sz}px;justify-self:center;align-self:center;border-radius:50%;background:radial-gradient(circle at 32% 28%, ${light} 0%, ${mid} 45%, ${dark} 100%);box-shadow:0 2px 4px rgba(0,0,0,0.55), inset -2px -3px 5px rgba(0,0,0,0.30);color:${col};font-weight:700;font-size:${fs}px;text-shadow:${col === '#ffffff' ? '0 1px 1px rgba(0,0,0,0.5)' : 'none'};display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
+          const balls = whites.map(n => ball(n, '#ffffff', '#e6e9ec', '#9aa3ab', '#1d2124', 36, 16)).join('') + (special ? ball(special, '#ffe08a', '#d9a21b', '#7a5600', '#2b1d00', 36, 16) : '');
           return `<div style="width:100%"><div style="display:grid;grid-template-columns:repeat(3,36px);justify-content:center;gap:4px">${balls}</div><div style="color:#B8C7D3;font-size:16px;margin-top:10px;line-height:1.5"><div style="display:flex;justify-content:space-between"><span>Drawn</span><span>${st('sensor.mega_millions_prev_draw')}</span></div><div style="display:flex;justify-content:space-between"><span>Next draw</span><span>${st('sensor.mega_millions_next_draw')}</span></div><div style="display:flex;justify-content:space-between"><span>Last win</span><span>${['', 'unknown', 'unavailable'].includes(st('sensor.mega_millions_prev_won')) ? 'UNK' : st('sensor.mega_millions_prev_won')}</span></div></div></div>`;
         ]]]
     styles:
@@ -1208,8 +1208,8 @@ cards:
           const parts = st('sensor.powerball_prev_numbers').split('+');
           const whites = parts[0].split(',').map(n => n.trim()).filter(n => n);
           const special = (parts[1] || '').trim();
-          const ball = (n, bg, bd, col, sz, fs) => `<span style="width:${sz||24}px;height:${sz||24}px;justify-self:center;align-self:center;border-radius:50%;background:${bg};border:1px solid ${bd};color:${col};font-size:${fs||11}px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
-          const balls = whites.map(n => ball(n, '#1d2124', '#3a4147', 'rgba(255,255,255,0.8)')).join('') + (special ? ball(special, '#c9302c', '#c9302c', '#ffffff', 21, 10) : '');
+          const ball = (n, light, mid, dark, col, sz, fs) => `<span style="width:${sz}px;height:${sz}px;justify-self:center;align-self:center;border-radius:50%;background:radial-gradient(circle at 32% 28%, ${light} 0%, ${mid} 45%, ${dark} 100%);box-shadow:0 2px 4px rgba(0,0,0,0.55), inset -2px -3px 5px rgba(0,0,0,0.30);color:${col};font-weight:700;font-size:${fs}px;text-shadow:${col === '#ffffff' ? '0 1px 1px rgba(0,0,0,0.5)' : 'none'};display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
+          const balls = whites.map(n => ball(n, '#ffffff', '#e6e9ec', '#9aa3ab', '#1d2124', 24, 11)).join('') + (special ? ball(special, '#ff8a80', '#c9302c', '#6e1210', '#ffffff', 24, 11) : '');
           return `<div style="width:100%"><div style="display:grid;grid-template-columns:repeat(3,24px);justify-content:center;gap:2px">${balls}</div><div style="color:#B8C7D3;font-size:12px;margin-top:8px;line-height:1.5"><div style="display:flex;justify-content:space-between"><span>Drawn</span><span>${st('sensor.powerball_prev_draw')}</span></div><div style="display:flex;justify-content:space-between"><span>Next draw</span><span>${st('sensor.powerball_next_draw')}</span></div><div style="display:flex;justify-content:space-between"><span>Last win</span><span>${['', 'unknown', 'unavailable'].includes(st('sensor.powerball_prev_won')) ? 'UNK' : st('sensor.powerball_prev_won')}</span></div></div></div>`;
         ]]]
     styles:
@@ -1246,8 +1246,8 @@ cards:
           const parts = st('sensor.mega_millions_prev_numbers').split('+');
           const whites = parts[0].split(',').map(n => n.trim()).filter(n => n);
           const special = (parts[1] || '').trim();
-          const ball = (n, bg, bd, col, sz, fs) => `<span style="width:${sz||24}px;height:${sz||24}px;justify-self:center;align-self:center;border-radius:50%;background:${bg};border:1px solid ${bd};color:${col};font-size:${fs||11}px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
-          const balls = whites.map(n => ball(n, '#1d2124', '#3a4147', 'rgba(255,255,255,0.8)')).join('') + (special ? ball(special, '#d9a21b', '#d9a21b', '#2b1d00', 21, 10) : '');
+          const ball = (n, light, mid, dark, col, sz, fs) => `<span style="width:${sz}px;height:${sz}px;justify-self:center;align-self:center;border-radius:50%;background:radial-gradient(circle at 32% 28%, ${light} 0%, ${mid} 45%, ${dark} 100%);box-shadow:0 2px 4px rgba(0,0,0,0.55), inset -2px -3px 5px rgba(0,0,0,0.30);color:${col};font-weight:700;font-size:${fs}px;text-shadow:${col === '#ffffff' ? '0 1px 1px rgba(0,0,0,0.5)' : 'none'};display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
+          const balls = whites.map(n => ball(n, '#ffffff', '#e6e9ec', '#9aa3ab', '#1d2124', 24, 11)).join('') + (special ? ball(special, '#ffe08a', '#d9a21b', '#7a5600', '#2b1d00', 24, 11) : '');
           return `<div style="width:100%"><div style="display:grid;grid-template-columns:repeat(3,24px);justify-content:center;gap:2px">${balls}</div><div style="color:#B8C7D3;font-size:12px;margin-top:8px;line-height:1.5"><div style="display:flex;justify-content:space-between"><span>Drawn</span><span>${st('sensor.mega_millions_prev_draw')}</span></div><div style="display:flex;justify-content:space-between"><span>Next draw</span><span>${st('sensor.mega_millions_next_draw')}</span></div><div style="display:flex;justify-content:space-between"><span>Last win</span><span>${['', 'unknown', 'unavailable'].includes(st('sensor.mega_millions_prev_won')) ? 'UNK' : st('sensor.mega_millions_prev_won')}</span></div></div></div>`;
         ]]]
     styles:
@@ -1518,8 +1518,8 @@ cards:
           const parts = st('sensor.powerball_prev_numbers').split('+');
           const whites = parts[0].split(',').map(n => n.trim()).filter(n => n);
           const special = (parts[1] || '').trim();
-          const ball = (n, bg, bd, col, sz, fs) => `<span style="width:${sz||36}px;height:${sz||36}px;justify-self:center;align-self:center;border-radius:50%;background:${bg};border:1px solid ${bd};color:${col};font-size:${fs||16}px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
-          const balls = whites.map(n => ball(n, '#1d2124', '#3a4147', 'rgba(255,255,255,0.8)')).join('') + (special ? ball(special, '#c9302c', '#c9302c', '#ffffff', 32, 14) : '');
+          const ball = (n, light, mid, dark, col, sz, fs) => `<span style="width:${sz}px;height:${sz}px;justify-self:center;align-self:center;border-radius:50%;background:radial-gradient(circle at 32% 28%, ${light} 0%, ${mid} 45%, ${dark} 100%);box-shadow:0 2px 4px rgba(0,0,0,0.55), inset -2px -3px 5px rgba(0,0,0,0.30);color:${col};font-weight:700;font-size:${fs}px;text-shadow:${col === '#ffffff' ? '0 1px 1px rgba(0,0,0,0.5)' : 'none'};display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
+          const balls = whites.map(n => ball(n, '#ffffff', '#e6e9ec', '#9aa3ab', '#1d2124', 36, 16)).join('') + (special ? ball(special, '#ff8a80', '#c9302c', '#6e1210', '#ffffff', 36, 16) : '');
           return `<div style="width:100%"><div style="display:grid;grid-template-columns:repeat(3,36px);justify-content:center;gap:4px">${balls}</div><div style="color:#B8C7D3;font-size:16px;margin-top:10px;line-height:1.5"><div style="display:flex;justify-content:space-between"><span>Drawn</span><span>${st('sensor.powerball_prev_draw')}</span></div><div style="display:flex;justify-content:space-between"><span>Next draw</span><span>${st('sensor.powerball_next_draw')}</span></div><div style="display:flex;justify-content:space-between"><span>Last win</span><span>${['', 'unknown', 'unavailable'].includes(st('sensor.powerball_prev_won')) ? 'UNK' : st('sensor.powerball_prev_won')}</span></div></div></div>`;
         ]]]
     styles:
@@ -1556,8 +1556,8 @@ cards:
           const parts = st('sensor.mega_millions_prev_numbers').split('+');
           const whites = parts[0].split(',').map(n => n.trim()).filter(n => n);
           const special = (parts[1] || '').trim();
-          const ball = (n, bg, bd, col, sz, fs) => `<span style="width:${sz||36}px;height:${sz||36}px;justify-self:center;align-self:center;border-radius:50%;background:${bg};border:1px solid ${bd};color:${col};font-size:${fs||16}px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
-          const balls = whites.map(n => ball(n, '#1d2124', '#3a4147', 'rgba(255,255,255,0.8)')).join('') + (special ? ball(special, '#d9a21b', '#d9a21b', '#2b1d00', 32, 14) : '');
+          const ball = (n, light, mid, dark, col, sz, fs) => `<span style="width:${sz}px;height:${sz}px;justify-self:center;align-self:center;border-radius:50%;background:radial-gradient(circle at 32% 28%, ${light} 0%, ${mid} 45%, ${dark} 100%);box-shadow:0 2px 4px rgba(0,0,0,0.55), inset -2px -3px 5px rgba(0,0,0,0.30);color:${col};font-weight:700;font-size:${fs}px;text-shadow:${col === '#ffffff' ? '0 1px 1px rgba(0,0,0,0.5)' : 'none'};display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box">${n}</span>`;
+          const balls = whites.map(n => ball(n, '#ffffff', '#e6e9ec', '#9aa3ab', '#1d2124', 36, 16)).join('') + (special ? ball(special, '#ffe08a', '#d9a21b', '#7a5600', '#2b1d00', 36, 16) : '');
           return `<div style="width:100%"><div style="display:grid;grid-template-columns:repeat(3,36px);justify-content:center;gap:4px">${balls}</div><div style="color:#B8C7D3;font-size:16px;margin-top:10px;line-height:1.5"><div style="display:flex;justify-content:space-between"><span>Drawn</span><span>${st('sensor.mega_millions_prev_draw')}</span></div><div style="display:flex;justify-content:space-between"><span>Next draw</span><span>${st('sensor.mega_millions_next_draw')}</span></div><div style="display:flex;justify-content:space-between"><span>Last win</span><span>${['', 'unknown', 'unavailable'].includes(st('sensor.mega_millions_prev_won')) ? 'UNK' : st('sensor.mega_millions_prev_won')}</span></div></div></div>`;
         ]]]
     styles:
