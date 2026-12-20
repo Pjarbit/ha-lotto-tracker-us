@@ -404,6 +404,8 @@ styles:
 
 Powerball and Mega Millions side by side in four rows: header, jackpot, numbers and dates, and the jackpot progress bar.
 
+![Multiple cards in a vertical stack](media/multiple_stack_cards.png)
+
 <details>
 <summary>Multiple cards in a vertical stack: Phone (small screen)</summary>
 
